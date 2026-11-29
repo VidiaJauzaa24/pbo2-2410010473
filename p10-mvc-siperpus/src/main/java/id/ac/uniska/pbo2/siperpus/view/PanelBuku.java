@@ -10,6 +10,7 @@ import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
+import javax.swing.SwingUtilities;
 
 /**
  *
@@ -53,8 +54,8 @@ public PanelBuku() {
         ubahButton = new javax.swing.JButton();
         hapusButton = new javax.swing.JButton();
         cariPanel = new javax.swing.JPanel();
-        cariButton = new javax.swing.JButton();
         cariField = new javax.swing.JTextField();
+        cariButton = new javax.swing.JButton();
         tabelScroll = new javax.swing.JScrollPane();
         bukuTable = new javax.swing.JTable();
         statusLabel = new javax.swing.JLabel();
@@ -79,9 +80,11 @@ public PanelBuku() {
 
         cariPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 8, 0));
 
+        cariField.setColumns(18);
+        cariPanel.add(cariField);
+
         cariButton.setText("Cari");
         cariPanel.add(cariButton);
-        cariPanel.add(cariField);
 
         atasPanel.add(cariPanel, java.awt.BorderLayout.EAST);
 
@@ -143,6 +146,11 @@ public void tampilkanData(List<Buku> data) {
 public Buku getBukuTerpilih() {
     int baris = bukuTable.getSelectedRow();
     return baris < 0 ? null : model.get(bukuTable.convertRowIndexToModel(baris));
+}
+
+/** Membuka form buku. Mengembalikan null jika pengguna membatalkan. */
+public Buku tampilkanDialog(String judul, Buku awal) {
+    return new DialogBuku(SwingUtilities.getWindowAncestor(this), judul, awal).tampilkan();
 }
 
 public void tampilkanInfo(String pesan) {

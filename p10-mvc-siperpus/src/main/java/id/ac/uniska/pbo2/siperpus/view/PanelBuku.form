@@ -77,12 +77,15 @@
             <Property name="verticalGap" type="int" value="0"/>
           </Layout>
           <SubComponents>
+            <Component class="javax.swing.JTextField" name="cariField">
+              <Properties>
+                <Property name="columns" type="int" value="18"/>
+              </Properties>
+            </Component>
             <Component class="javax.swing.JButton" name="cariButton">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Cari"/>
               </Properties>
-            </Component>
-            <Component class="javax.swing.JTextField" name="cariField">
             </Component>
           </SubComponents>
         </Container>
