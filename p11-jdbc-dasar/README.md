@@ -2,7 +2,7 @@
 
 **Mata Kuliah:** Pemrograman Berbasis Objek 2 (TIF1508)
 **Pertemuan:** 11 - Akses Database dengan JDBC
-**Nama:** (isi nama lengkap)
+**Nama:** Vidia Jauzaa Shadidah
 **NPM:** 2410010473
 
 Proyek konsol `p11-jdbc-dasar` (package `id.ac.uniska.pbo2.p11`): koneksi ke MySQL dengan JDBC, CRUD dengan `PreparedStatement` dan try-with-resources, dan konfigurasi koneksi di luar kode.
