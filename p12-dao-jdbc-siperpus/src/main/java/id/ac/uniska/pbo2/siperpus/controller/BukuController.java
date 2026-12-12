@@ -1,17 +1,14 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package id.ac.uniska.pbo2.siperpus.controller;
 
 import id.ac.uniska.pbo2.siperpus.dao.BukuDao;
+import id.ac.uniska.pbo2.siperpus.dao.DataAksesException;
 import id.ac.uniska.pbo2.siperpus.model.Buku;
 import id.ac.uniska.pbo2.siperpus.view.PanelBuku;
 import java.util.List;
 
 /**
  * Menghubungkan PanelBuku (view) dengan BukuDao (model).
- * View tidak tahu cara data disimpan, dan DAO tidak tahu data ditampilkan di mana.
+ * Dibandingkan Pertemuan 10, setiap aksi kini dibungkus jalankan() karena database dapat gagal.
  */
 public class BukuController {
 
@@ -22,13 +19,23 @@ public class BukuController {
         this.dao = dao;
         this.view = view;
 
-        view.getTambahButton().addActionListener(e -> tambah());
-        view.getUbahButton().addActionListener(e -> ubah());
-        view.getHapusButton().addActionListener(e -> hapus());
-        view.getCariButton().addActionListener(e -> muatData());
-        view.getCariField().addActionListener(e -> muatData());
+        view.getTambahButton().addActionListener(e -> jalankan(this::tambah));
+        view.getUbahButton().addActionListener(e -> jalankan(this::ubah));
+        view.getHapusButton().addActionListener(e -> jalankan(this::hapus));
+        view.getCariButton().addActionListener(e -> jalankan(this::muatData));
+        view.getCariField().addActionListener(e -> jalankan(this::muatData));
 
-        muatData();
+        jalankan(this::muatData);
+    }
+
+    /** Menjalankan aksi dan mengubah kegagalan database menjadi pesan untuk pengguna. */
+    private void jalankan(Runnable aksi) {
+        try {
+            aksi.run();
+        } catch (DataAksesException e) {
+            String detail = e.getCause() == null ? "" : "\n\nDetail: " + e.getCause().getMessage();
+            view.tampilkanKesalahan(e.getMessage() + detail);
+        }
     }
 
     /** Mengambil data dari DAO lalu meminta view menampilkannya. */
