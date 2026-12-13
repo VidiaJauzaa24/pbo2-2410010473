@@ -5,3 +5,7 @@
 3. MySQL di-stop, lalu klik Cari: muncul pesan "Data buku gagal dibaca." dengan detail Communications link failure. Aplikasi tidak tertutup.
 4. UPDATE lewat HeidiSQL, lalu klik Cari: tabel langsung berubah karena setiap klik Cari menjalankan SELECT baru ke database.
 5. Kembali ke BukuDaoMemori.denganContoh(): aplikasi tetap berjalan walaupun MySQL mati, karena data diambil dari memori. Namun, perubahan data hilang saat aplikasi ditutup.
+
+## Deklarasi AI
+
+Saya memakai AI **Claude (Anthropic)** sebagai alat bantu dalam pengerjaan Tugas 12 - Integrasi GUI dan Database dengan DAO, memahami langkah-langkah praktikum dan membantu penulisan dan penjelasan kode program
